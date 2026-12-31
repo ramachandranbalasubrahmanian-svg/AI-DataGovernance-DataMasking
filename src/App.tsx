@@ -484,7 +484,7 @@ export default function App() {
   };
 
   const injectSampleData = () => {
-    const sample = `45210001|7850001|12-04-1981|flat no 424 B block Mahaveer marvel apartments Bangalore 560076|Hi How are you !|
+    const sample = `45210001|7850001|12-04-1981|Flat 7, Maple Court, Banashankari, Bangalore 560070|Hi How are you !|
 45210002|7850002|23-07-1992|Villa 12, Palm Meadows, Whitefield, Bangalore 560066|Please update my phone number.|
 45210003|7850003|05-11-1975|Apt 301, Sunshine Residency, HSR Layout, Bangalore 560102|Is my account active?|
 45210004|7850004|18-02-1988|No. 45, Cross Road, Indiranagar, Bangalore 560038|I need a new credit card.|
@@ -715,7 +715,7 @@ export default function App() {
           <div className="flex items-center gap-6">
             <div className="hidden lg:flex items-center gap-4 text-[10px] font-mono">
               <span className="text-slate-400">ALGO: <span className="text-blue-600 font-bold">{config.algorithm.toUpperCase()}</span></span>
-              <span className="text-slate-400">STATE: <span className="text-emerald-600 font-bold">ZERO-TRUST ACTIVE</span></span>
+              <span className="text-slate-400">STATE: <span className="text-emerald-600 font-bold">PROTOTYPE</span></span>
             </div>
             <div className="h-4 w-px bg-slate-200"></div>
             <div className="text-[10px] text-slate-400 italic">bch_v4.2.1-stable</div>
@@ -857,7 +857,7 @@ export default function App() {
                 <div className="flex items-center justify-between">
                   <div>
                     <h1 className="text-xl font-bold text-slate-800">Compliance Audit Ledger</h1>
-                    <p className="text-[11px] text-slate-500 mt-1 uppercase font-bold tracking-widest italic">Non-Repudiable Processing Artifacts</p>
+                    <p className="text-[11px] text-slate-500 mt-1 uppercase font-bold tracking-widest italic">Processing Audit Log</p>
                   </div>
                 </div>
 

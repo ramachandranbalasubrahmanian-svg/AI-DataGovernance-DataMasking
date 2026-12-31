@@ -1,10 +1,10 @@
 {
   "name": "Remix: Secure Batch Ingestion Gateway",
-  "description": "A zero-trust batch data processing system with automated PII segmentation, cryptographic masking, and human-in-the-loop validation.",
+  "description": "Prototype on synthetic data: PII classification and hashing. See Known limits in the README.",
   "requestFramePermissions": [],
   "majorCapabilities": [
     "PII Masking",
-    "Zero-Trust Pipeline",
+    "Hashing Pipeline",
     "Batch Ingestion",
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
   ]

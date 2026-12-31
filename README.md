@@ -1,21 +1,26 @@
 # Secure Batch Ingestion Gateway 
 
-A production-grade, zero-trust batch data processing system designed for secure ingestion, PII classification, and cryptographic masking of sensitive data streams.
+A prototype on synthetic data, separate from my FICO work: a batch data processing system designed for secure ingestion, PII classification, and cryptographic masking of sensitive data streams.
 
 ## Features
 
 - **Gemini-Powered PII Discovery**: Automated sensitive field classification using AI.
-- **Zero-Trust Security Rules**: Hardened Firestore rules with recursive relational checks and schema validation.
+- **Firestore security rules**: Default deny, a verified-email check, and required-field checks on new documents.
 - **Deterministic Masking**: Cryptographic hashing (SHA-256/SHA-512) with system-level and user-level salt/pepper sequences.
 - **Content Integrity**: Automated duplicate detection using base64 content signatures.
-- **Audit Trails**: Non-repudiable audit logging for all batch processing operations.
-- **Elite Frontend Design**: High-craftsmanship UI using Tailwind CSS, Framer Motion, and Lucide icons.
+- **Audit Trails**: An audit log of batch operations.
+
+## Known limits
+
+- The duplicate check stores a base64 copy of each raw record beside its hashes, so the stored data can be reversed.
+- The audit log can be deleted by any signed-in user.
+- The Firebase project settings in `firebase-applet-config.json` are public, and the rules let any signed-in user with a verified email read and delete all records.
 
 ## Architecture
 
 - **Frontend**: React (Vite) + Framer Motion + Tailwind CSS.
-- **Backend Proxy**: Express.js for handling cryptographic operations (preventing key exposure).
-- **Storage**: Firebase Firestore with strict zero-trust ACLs.
+- **Backend Proxy**: Express.js for handling cryptographic operations (the pepper stays on the server).
+- **Storage**: Firebase Firestore with access rules.
 - **Authentication**: Firebase Authentication (Google OAuth).
 
 ## Setup
@@ -42,7 +47,9 @@ A production-grade, zero-trust batch data processing system designed for secure 
 
 ## Security Best Practices Implemented
 
-- **No Public API Keys**: Gemini API keys and system peppers are handled server-side.
+If no pepper is set, the server uses a placeholder. This is a prototype, not a hardened service.
+
+- **Keys**: in this prototype Gemini is called from the browser; only the pepper stays on the server.
 - **Verified Operations**: Sign-in is restricted to verified email addresses.
-- **Schema Enforcement**: Firestore rules validate the exact shape and content of every write.
-- **Deterministic Hashing**: Ensures that the same PII always maps to the same hash (when salt is consistent), allowing for secure analytics without cleartext exposure.
+- **Schema Enforcement**: Firestore rules check the required fields and their types on every new document.
+- **Deterministic Hashing**: The same value always maps to the same hash when the salt and pepper are the same, so hashed fields can be joined and counted. See Known limits: a readable copy is still stored.
